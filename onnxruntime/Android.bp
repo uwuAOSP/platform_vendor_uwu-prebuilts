@@ -1,0 +1,66 @@
+/*
+ * SPDX-FileCopyrightText: The uwuAOSP Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package {
+    default_applicable_licenses: ["uwu_onnxruntime_license"],
+}
+
+license {
+    name: "uwu_onnxruntime_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-MIT"],
+    license_text: ["LICENSE"],
+}
+
+java_import {
+    name: "onnxruntime-android",
+    jars: ["classes.jar"],
+    sdk_version: "current",
+    min_sdk_version: "29",
+}
+
+cc_prebuilt_library_shared {
+    name: "libonnxruntime",
+    product_specific: true,
+    compile_multilib: "both",
+    arch: {
+        arm: {
+            srcs: ["jni/armeabi-v7a/libonnxruntime.so"],
+        },
+        arm64: {
+            srcs: ["jni/arm64-v8a/libonnxruntime.so"],
+        },
+    },
+    shared_libs: [
+        "liblog",
+    ],
+    strip: {
+        none: true,
+    },
+    sdk_version: "current",
+    min_sdk_version: "29",
+}
+
+cc_prebuilt_library_shared {
+    name: "libonnxruntime4j_jni",
+    product_specific: true,
+    compile_multilib: "both",
+    arch: {
+        arm: {
+            srcs: ["jni/armeabi-v7a/libonnxruntime4j_jni.so"],
+        },
+        arm64: {
+            srcs: ["jni/arm64-v8a/libonnxruntime4j_jni.so"],
+        },
+    },
+    shared_libs: [
+        "libonnxruntime",
+    ],
+    strip: {
+        none: true,
+    },
+    sdk_version: "current",
+    min_sdk_version: "29",
+}
