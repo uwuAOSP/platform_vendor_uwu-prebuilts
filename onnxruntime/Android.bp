@@ -23,7 +23,7 @@ java_import {
 
 cc_prebuilt_library_shared {
     name: "libonnxruntime",
-    product_specific: true,
+    product_available: true,
     compile_multilib: "both",
     arch: {
         arm: {
@@ -45,7 +45,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "libonnxruntime4j_jni",
-    product_specific: true,
+    product_available: true,
     compile_multilib: "both",
     arch: {
         arm: {
