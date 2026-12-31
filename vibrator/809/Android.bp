@@ -1,0 +1,689 @@
+//
+// SPDX-FileCopyrightText: The uwuAOSP Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "uwu_vibrator_waveforms_809",
+    vendor: true,
+    sub_dir: "vibrator",
+    src: "vibrator_effect.json",
+    filename: "vibrator_effect.json",
+    required: [
+        "uwu_vibrator_809_def_effect_1.bin",
+        "uwu_vibrator_809_def_effect_10.bin",
+        "uwu_vibrator_809_def_effect_100.bin",
+        "uwu_vibrator_809_def_effect_101.bin",
+        "uwu_vibrator_809_def_effect_102.bin",
+        "uwu_vibrator_809_def_effect_103.bin",
+        "uwu_vibrator_809_def_effect_104.bin",
+        "uwu_vibrator_809_def_effect_105.bin",
+        "uwu_vibrator_809_def_effect_106.bin",
+        "uwu_vibrator_809_def_effect_107.bin",
+        "uwu_vibrator_809_def_effect_108.bin",
+        "uwu_vibrator_809_def_effect_109.bin",
+        "uwu_vibrator_809_def_effect_11.bin",
+        "uwu_vibrator_809_def_effect_110.bin",
+        "uwu_vibrator_809_def_effect_111.bin",
+        "uwu_vibrator_809_def_effect_112.bin",
+        "uwu_vibrator_809_def_effect_118.bin",
+        "uwu_vibrator_809_def_effect_12.bin",
+        "uwu_vibrator_809_def_effect_122.bin",
+        "uwu_vibrator_809_def_effect_13.bin",
+        "uwu_vibrator_809_def_effect_14.bin",
+        "uwu_vibrator_809_def_effect_170.bin",
+        "uwu_vibrator_809_def_effect_2.bin",
+        "uwu_vibrator_809_def_effect_3.bin",
+        "uwu_vibrator_809_def_effect_302.bin",
+        "uwu_vibrator_809_def_effect_303.bin",
+        "uwu_vibrator_809_def_effect_304.bin",
+        "uwu_vibrator_809_def_effect_305.bin",
+        "uwu_vibrator_809_def_effect_308.bin",
+        "uwu_vibrator_809_def_effect_363.bin",
+        "uwu_vibrator_809_def_effect_364.bin",
+        "uwu_vibrator_809_def_effect_365.bin",
+        "uwu_vibrator_809_def_effect_4.bin",
+        "uwu_vibrator_809_def_effect_41.bin",
+        "uwu_vibrator_809_def_effect_42.bin",
+        "uwu_vibrator_809_def_effect_43.bin",
+        "uwu_vibrator_809_def_effect_44.bin",
+        "uwu_vibrator_809_def_effect_45.bin",
+        "uwu_vibrator_809_def_effect_46.bin",
+        "uwu_vibrator_809_def_effect_47.bin",
+        "uwu_vibrator_809_def_effect_5.bin",
+        "uwu_vibrator_809_def_effect_51.bin",
+        "uwu_vibrator_809_def_effect_52.bin",
+        "uwu_vibrator_809_def_effect_53.bin",
+        "uwu_vibrator_809_def_effect_54.bin",
+        "uwu_vibrator_809_def_effect_55.bin",
+        "uwu_vibrator_809_def_effect_56.bin",
+        "uwu_vibrator_809_def_effect_59.bin",
+        "uwu_vibrator_809_def_effect_6.bin",
+        "uwu_vibrator_809_def_effect_60.bin",
+        "uwu_vibrator_809_def_effect_61.bin",
+        "uwu_vibrator_809_def_effect_62.bin",
+        "uwu_vibrator_809_def_effect_63.bin",
+        "uwu_vibrator_809_def_effect_64.bin",
+        "uwu_vibrator_809_def_effect_65.bin",
+        "uwu_vibrator_809_def_effect_66.bin",
+        "uwu_vibrator_809_def_effect_67.bin",
+        "uwu_vibrator_809_def_effect_68.bin",
+        "uwu_vibrator_809_def_effect_69.bin",
+        "uwu_vibrator_809_def_effect_7.bin",
+        "uwu_vibrator_809_def_effect_8.bin",
+        "uwu_vibrator_809_def_effect_9.bin",
+        "uwu_vibrator_809_soft_effect_1.bin",
+        "uwu_vibrator_809_soft_effect_105.bin",
+        "uwu_vibrator_809_soft_effect_106.bin",
+        "uwu_vibrator_809_soft_effect_107.bin",
+        "uwu_vibrator_809_soft_effect_109.bin",
+        "uwu_vibrator_809_soft_effect_2.bin",
+        "uwu_vibrator_809_soft_effect_3.bin",
+        "uwu_vibrator_809_soft_effect_4.bin",
+        "uwu_vibrator_809_soft_effect_46.bin",
+        "uwu_vibrator_809_soft_effect_47.bin",
+        "uwu_vibrator_809_soft_effect_54.bin",
+        "uwu_vibrator_809_soft_effect_6.bin",
+        "uwu_vibrator_809_soft_effect_7.bin",
+    ],
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_1.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_1.bin",
+    filename: "effect_1.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_10.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_10.bin",
+    filename: "effect_10.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_100.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_100.bin",
+    filename: "effect_100.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_101.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_101.bin",
+    filename: "effect_101.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_102.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_102.bin",
+    filename: "effect_102.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_103.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_103.bin",
+    filename: "effect_103.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_104.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_104.bin",
+    filename: "effect_104.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_105.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_105.bin",
+    filename: "effect_105.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_106.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_106.bin",
+    filename: "effect_106.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_107.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_107.bin",
+    filename: "effect_107.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_108.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_108.bin",
+    filename: "effect_108.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_109.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_109.bin",
+    filename: "effect_109.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_11.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_11.bin",
+    filename: "effect_11.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_110.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_110.bin",
+    filename: "effect_110.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_111.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_111.bin",
+    filename: "effect_111.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_112.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_112.bin",
+    filename: "effect_112.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_118.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_118.bin",
+    filename: "effect_118.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_12.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_12.bin",
+    filename: "effect_12.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_122.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_122.bin",
+    filename: "effect_122.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_13.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_13.bin",
+    filename: "effect_13.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_14.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_14.bin",
+    filename: "effect_14.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_170.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_170.bin",
+    filename: "effect_170.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_2.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_2.bin",
+    filename: "effect_2.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_3.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_3.bin",
+    filename: "effect_3.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_302.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_302.bin",
+    filename: "effect_302.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_303.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_303.bin",
+    filename: "effect_303.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_304.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_304.bin",
+    filename: "effect_304.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_305.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_305.bin",
+    filename: "effect_305.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_308.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_308.bin",
+    filename: "effect_308.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_363.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_363.bin",
+    filename: "effect_363.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_364.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_364.bin",
+    filename: "effect_364.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_365.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_365.bin",
+    filename: "effect_365.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_4.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_4.bin",
+    filename: "effect_4.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_41.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_41.bin",
+    filename: "effect_41.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_42.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_42.bin",
+    filename: "effect_42.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_43.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_43.bin",
+    filename: "effect_43.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_44.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_44.bin",
+    filename: "effect_44.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_45.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_45.bin",
+    filename: "effect_45.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_46.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_46.bin",
+    filename: "effect_46.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_47.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_47.bin",
+    filename: "effect_47.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_5.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_5.bin",
+    filename: "effect_5.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_51.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_51.bin",
+    filename: "effect_51.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_52.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_52.bin",
+    filename: "effect_52.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_53.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_53.bin",
+    filename: "effect_53.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_54.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_54.bin",
+    filename: "effect_54.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_55.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_55.bin",
+    filename: "effect_55.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_56.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_56.bin",
+    filename: "effect_56.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_59.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_59.bin",
+    filename: "effect_59.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_6.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_6.bin",
+    filename: "effect_6.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_60.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_60.bin",
+    filename: "effect_60.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_61.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_61.bin",
+    filename: "effect_61.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_62.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_62.bin",
+    filename: "effect_62.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_63.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_63.bin",
+    filename: "effect_63.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_64.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_64.bin",
+    filename: "effect_64.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_65.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_65.bin",
+    filename: "effect_65.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_66.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_66.bin",
+    filename: "effect_66.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_67.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_67.bin",
+    filename: "effect_67.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_68.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_68.bin",
+    filename: "effect_68.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_69.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_69.bin",
+    filename: "effect_69.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_7.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_7.bin",
+    filename: "effect_7.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_8.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_8.bin",
+    filename: "effect_8.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_def_effect_9.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/def",
+    src: "def/effect_9.bin",
+    filename: "effect_9.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_1.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_1.bin",
+    filename: "effect_1.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_105.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_105.bin",
+    filename: "effect_105.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_106.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_106.bin",
+    filename: "effect_106.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_107.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_107.bin",
+    filename: "effect_107.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_109.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_109.bin",
+    filename: "effect_109.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_2.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_2.bin",
+    filename: "effect_2.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_3.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_3.bin",
+    filename: "effect_3.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_4.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_4.bin",
+    filename: "effect_4.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_46.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_46.bin",
+    filename: "effect_46.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_47.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_47.bin",
+    filename: "effect_47.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_54.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_54.bin",
+    filename: "effect_54.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_6.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_6.bin",
+    filename: "effect_6.bin",
+}
+
+prebuilt_etc {
+    name: "uwu_vibrator_809_soft_effect_7.bin",
+    vendor: true,
+    sub_dir: "vibrator/809/soft",
+    src: "soft/effect_7.bin",
+    filename: "effect_7.bin",
+}
