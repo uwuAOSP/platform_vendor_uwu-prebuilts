@@ -1,0 +1,197 @@
+#
+# SPDX-FileCopyrightText: The uwuAOSP Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+name: Update BakaSU LKM Prebuilts
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-ksu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check and extract latest BakaSU release
+        id: download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import glob
+          import io
+          import json
+          import os
+          import struct
+          import urllib.request
+          import zipfile
+          import zlib
+
+          headers = {"User-Agent": "uwuAOSP-ksu-updater"}
+          token = os.environ.get("GH_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          req = urllib.request.Request(
+              "https://api.github.com/repos/Baka-SU/BakaSU/releases/latest",
+              headers=headers,
+          )
+          with urllib.request.urlopen(req) as resp:
+              data = json.load(resp)
+
+          tag = data["tag_name"]
+          out_dir = "ksu"
+          os.makedirs(out_dir, exist_ok=True)
+          version_file = os.path.join(out_dir, "VERSION")
+          current = open(version_file).read().strip() if os.path.exists(version_file) else ""
+
+          if current == tag:
+              print(f"Already up to date at {tag}")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("updated=false\n")
+              raise SystemExit(0)
+
+          apk_url = None
+          for asset in data.get("assets", []):
+              name = asset["name"]
+              if (
+                  name.endswith("-arm64-v8a-release.apk")
+                  and "-wear-" not in name
+              ):
+                  apk_url = asset["browser_download_url"]
+                  break
+
+          if not apk_url:
+              raise RuntimeError(
+                  f"arm64-v8a release APK not found in {tag}: "
+                  f"{[a['name'] for a in data.get('assets', [])]}"
+              )
+
+          print(f"Downloading {apk_url}...")
+          req = urllib.request.Request(apk_url, headers={"User-Agent": "uwuAOSP-ksu-updater"})
+          with urllib.request.urlopen(req) as r:
+              apk_bytes = r.read()
+
+          with zipfile.ZipFile(io.BytesIO(apk_bytes)) as apk:
+              ksud_bytes = apk.read("lib/arm64-v8a/libksud.so")
+
+          # Extract LKMs from the appended ZIP archive inside libksud.so.
+          lkms = {}
+          with zipfile.ZipFile(io.BytesIO(ksud_bytes)) as lkm_zip:
+              for info in lkm_zip.infolist():
+                  if info.filename.endswith("_kernelsu.ko"):
+                      lkm_data = lkm_zip.read(info.filename)
+                      if not lkm_data:
+                          raise RuntimeError(f"Empty LKM in archive: {info.filename}")
+                      lkms[f"lkm-aarch64-{info.filename}"] = lkm_data
+
+          if not lkms:
+              raise RuntimeError(f"No *_kernelsu.ko entries found in libksud.so ({tag})")
+
+          # Extract embedded aarch64 ksuinit from libksud.so .rodata (rust-embed raw deflate).
+          zip_off = ksud_bytes.find(b"PK\x03\x04")
+          elf = ksud_bytes[:zip_off] if zip_off != -1 else ksud_bytes
+          e_shoff, = struct.unpack_from("<Q", elf, 40)
+          e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", elf, 58)
+          shstr_off, shstr_size = struct.unpack_from(
+              "<QQ", elf, e_shoff + e_shstrndx * e_shentsize + 24
+          )
+          shstr = elf[shstr_off : shstr_off + shstr_size]
+          ro_off = ro_size = 0
+          for i in range(e_shnum):
+              off = e_shoff + i * e_shentsize
+              sh_name, = struct.unpack_from("<I", elf, off)
+              sec_name = shstr[sh_name : shstr.find(b"\x00", sh_name)].decode(errors="ignore")
+              if sec_name == ".rodata":
+                  ro_off, ro_size = struct.unpack_from("<QQ", elf, off + 24)
+                  break
+
+          if ro_size == 0:
+              raise RuntimeError("Failed to locate .rodata in libksud.so")
+
+          ro = elf[ro_off : ro_off + ro_size]
+          ksuinit_bytes = None
+          for off in range(0, len(ro) - 512):
+              if (ro[off] & 6) != 4:
+                  continue
+              try:
+                  d = zlib.decompressobj(-15)
+                  head = d.decompress(ro[off : off + 512], 16)
+                  if head.startswith(b"\x7fELF\x02\x01\x01"):
+                      d2 = zlib.decompressobj(-15)
+                      full = d2.decompress(ro[off : off + 600000])
+                      if d2.eof and b"kernelsu.ko" in full and b"init.real" in full:
+                          e_machine, = struct.unpack_from("<H", full, 18)
+                          if e_machine == 183:
+                              ksuinit_bytes = full
+                              break
+              except Exception:
+                  pass
+
+          if not ksuinit_bytes:
+              raise RuntimeError(f"Failed to extract ksuinit-aarch64 from libksud.so ({tag})")
+
+          for old in glob.glob(os.path.join(out_dir, "lkm-aarch64-*_kernelsu.ko")):
+              if os.path.basename(old) not in lkms:
+                  os.remove(old)
+
+          init_dst = os.path.join(out_dir, "ksuinit-aarch64")
+          with open(init_dst, "wb") as f:
+              f.write(ksuinit_bytes)
+          os.chmod(init_dst, 0o755)
+
+          for name, lkm_data in sorted(lkms.items()):
+              dst = os.path.join(out_dir, name)
+              with open(dst, "wb") as f:
+                  f.write(lkm_data)
+              os.chmod(dst, 0o644)
+
+          with open(version_file, "w") as f:
+              f.write(tag + "\n")
+
+          bp_lines = [
+              "//",
+              "// SPDX-FileCopyrightText: The uwuAOSP Project",
+              "// SPDX-License-Identifier: Apache-2.0",
+              "//",
+              "",
+              "filegroup {",
+              '    name: "uwu_ksu_init_aarch64",',
+              '    srcs: ["ksuinit-aarch64"],',
+              "}",
+          ]
+          for name in sorted(lkms):
+              kmi = name[len("lkm-aarch64-") : -len("_kernelsu.ko")]
+              bp_lines.extend([
+                  "",
+                  "filegroup {",
+                  f'    name: "uwu_ksu_lkm_aarch64_{kmi}",',
+                  f'    srcs: ["{name}"],',
+                  "}",
+              ])
+          with open(os.path.join(out_dir, "Android.bp"), "w") as f:
+              f.write("\n".join(bp_lines) + "\n")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("updated=true\n")
+              out.write(f"version={tag}\n")
+          PY
+
+      - name: Commit and push updates
+        if: steps.download.outputs.updated == 'true'
+        run: |
+          git config user.name "uwuAOSP Bot"
+          git config user.email "bot@uwuniverse.org"
+          git add ksu/
+          if ! git diff --cached --quiet; then
+            git commit -m "ksu: Update BakaSU LKM prebuilts to ${{ steps.download.outputs.version }}"
+            git push
+          fi

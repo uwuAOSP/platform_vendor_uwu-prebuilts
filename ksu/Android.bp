@@ -1,0 +1,54 @@
+//
+// SPDX-FileCopyrightText: The uwuAOSP Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+filegroup {
+    name: "uwu_ksu_init_aarch64",
+    srcs: ["ksuinit-aarch64"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android12-5.10",
+    srcs: ["lkm-aarch64-android12-5.10_kernelsu.ko"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android13-5.10",
+    srcs: ["lkm-aarch64-android13-5.10_kernelsu.ko"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android13-5.15",
+    srcs: ["lkm-aarch64-android13-5.15_kernelsu.ko"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android14-5.15",
+    srcs: ["lkm-aarch64-android14-5.15_kernelsu.ko"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android14-6.1",
+    srcs: ["lkm-aarch64-android14-6.1_kernelsu.ko"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android15-6.6",
+    srcs: ["lkm-aarch64-android15-6.6_kernelsu.ko"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android16-6.12",
+    srcs: ["lkm-aarch64-android16-6.12_kernelsu.ko"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android17-6.18-kg5",
+    srcs: ["lkm-aarch64-android17-6.18-kg5_kernelsu.ko"],
+}
+
+filegroup {
+    name: "uwu_ksu_lkm_aarch64_android17-6.18-kg6",
+    srcs: ["lkm-aarch64-android17-6.18-kg6_kernelsu.ko"],
+}
