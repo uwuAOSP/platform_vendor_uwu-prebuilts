@@ -1,0 +1,52 @@
+//
+// SPDX-FileCopyrightText: The uwuAOSP Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["uwu_sherpa_onnx_license"],
+}
+
+license {
+    name: "uwu_sherpa_onnx_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-Apache-2.0",
+        "SPDX-license-identifier-BSD-3-Clause",
+        "SPDX-license-identifier-MIT",
+        "SPDX-license-identifier-MPL-2.0",
+    ],
+    license_text: ["LICENSE", "NOTICE"],
+}
+
+java_import {
+    name: "sherpa-onnx-android",
+    jars: ["classes.jar"],
+    sdk_version: "current",
+    min_sdk_version: "29",
+}
+
+cc_prebuilt_library_shared {
+    name: "libsherpa-onnx-jni",
+    product_available: true,
+    compile_multilib: "64",
+    arch: {
+        arm64: {
+            srcs: ["jni/arm64-v8a/libsherpa-onnx-jni.so"],
+        },
+        x86_64: {
+            enabled: false,
+        },
+    },
+    shared_libs: [
+        "libandroid",
+        "liblog",
+        "libonnxruntime",
+    ],
+    strip: {
+        none: true,
+    },
+    stl: "none",
+    sdk_version: "current",
+    min_sdk_version: "29",
+}
